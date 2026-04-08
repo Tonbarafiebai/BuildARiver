@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Build-a-River — Display Sheet</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      font-size: 9.8pt;
+      color: #1a2a1a;
+      background: #fff;
+      padding: 18mm 16mm 14mm 16mm;
+      line-height: 1.45;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2.5pt solid #27ae60;
+      padding-bottom: 7px;
+      margin-bottom: 11px;
+    }
+    .header-left h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #27ae60;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .header-left .tagline {
+      font-size: 9.5pt;
+      color: #555;
+      font-style: italic;
+      margin-top: 2px;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #666;
+      line-height: 1.6;
+    }
+    .header-right strong {
+      font-size: 9pt;
+      color: #2c3e50;
+    }
+
+    /* ── Body columns ── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .section { margin-bottom: 9px; }
+
+    h2 {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #27ae60;
+      border-bottom: 1pt solid #b8ddc8;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+
+    p { margin-bottom: 5px; }
+
+    ul {
+      padding-left: 13px;
+      margin-bottom: 5px;
+    }
+    ul li { margin-bottom: 2.5px; }
+
+    /* ── Presets table ── */
+    .presets { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    .presets th {
+      background: #e8f5e9;
+      font-size: 8pt;
+      font-weight: 700;
+      text-align: left;
+      padding: 3px 5px;
+      border: 0.5pt solid #c8e6c9;
+      color: #1b5e20;
+    }
+    .presets td {
+      font-size: 8pt;
+      padding: 3px 5px;
+      border: 0.5pt solid #ddd;
+      vertical-align: top;
+    }
+    .presets tr:nth-child(even) td { background: #f9fdf9; }
+
+    /* ── Color key ── */
+    .color-key { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+    .key-item { display: flex; align-items: center; gap: 6px; font-size: 8.2pt; }
+    .swatch {
+      width: 14px; height: 14px; border-radius: 2px;
+      border: 0.5pt solid rgba(0,0,0,0.15); flex-shrink: 0;
+    }
+
+    /* ── How to use steps ── */
+    .steps { counter-reset: steps; }
+    .step {
+      display: flex; gap: 6px; margin-bottom: 4px; align-items: flex-start;
+    }
+    .step-num {
+      background: #27ae60; color: #fff;
+      border-radius: 50%; width: 15px; height: 15px;
+      font-size: 7.5pt; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── Works cited ── */
+    .works-cited {
+      border-top: 1.5pt solid #b8ddc8;
+      padding-top: 7px;
+    }
+    .works-cited h2 { margin-bottom: 4px; }
+    .cite-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+    }
+    .cite {
+      font-size: 7.2pt;
+      color: #444;
+      line-height: 1.35;
+      padding-bottom: 2px;
+    }
+    .cite em { font-style: italic; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 8px;
+      font-size: 7pt;
+      color: #aaa;
+      text-align: center;
+      border-top: 0.5pt solid #ddd;
+      padding-top: 4px;
+    }
+
+    @media print {
+      body { padding: 14mm 14mm 10mm 14mm; }
+      @page { size: letter; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Build-a-River</h1>
+      <div class="tagline">An Interactive 3D Simulator of River System Formation</div>
+    </div>
+    <div class="header-right">
+      <strong>Tonbara Fiebai</strong><br>
+      GEO 120 — Earth Systems<br>
+      Calvin University · Spring 2026
+    </div>
+  </div>
+
+  <!-- ── Body ── -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <div class="section">
+        <h2>What Is This Project?</h2>
+        <p>
+          Build-a-River is a real-time, physics-based 3D simulation of how rivers form, erode
+          landscapes, transport sediment, and build deltas. It runs entirely in the browser using
+          a numerical shallow-water model — the same mathematical approach used in research-grade
+          fluvial simulations (Williams et al. 2016). An AI teaching assistant explains the
+          geology behind what the viewer is seeing as they interact.
+        </p>
+        <p>
+          Rivers adjust their shape in response to changes in discharge and sediment load across
+          three dimensions: slope, planform (the bird's-eye shape), and channel cross-section
+          (Heitmuller et al. 2010). This simulator makes those invisible adjustments visible and
+          interactive.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>The Science Behind It</h2>
+        <p><strong>Erosion &amp; Sediment Transport</strong><br>
+        Higher discharge increases a river's erosive power. Coarse sediment (bedload) rolls along
+        the bed; fine sediment (suspended load) stays aloft in the water column. Steeper rivers
+        carry coarser material; as gradient falls, coarse particles drop first while fine silt
+        travels to the coast (Czuba et al. 2011). Most sediment movement happens during floods —
+        a relationship visible in the simulator's Flood Event button.</p>
+
+        <p><strong>Meandering</strong><br>
+        Meanders form because any curve in a channel accelerates flow on the outside (eroding the
+        cut-bank) and slows it on the inside (depositing a point bar). As bends grow, their necks
+        narrow until the river breaks through — creating a cut-off and eventually an oxbow lake
+        (Hooke 2023).</p>
+
+        <p><strong>Delta Formation</strong><br>
+        Where a river meets standing water, velocity drops and sediment is deposited. The channel
+        splits into distributary branches that prograde (grow outward) into the sea. Over time
+        the dominant channel can switch — a process seen repeatedly in the Mississippi Delta
+        (Seybold et al. 2007).</p>
+
+        <p><strong>Human Impacts: Dams</strong><br>
+        Dams trap bedload sediment upstream (reservoir sedimentation) and starve the downstream
+        channel of its sediment supply, causing incision and channel narrowing below the dam.
+        Dams on the Sabine and Brazos Rivers since the 1920s significantly altered natural flow
+        and sediment regimes (Heitmuller et al. 2010; Czuba et al. 2011).</p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <div class="section">
+        <h2>How to Interact</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>Choose a <strong>Landscape Preset</strong> from the sidebar to load a geomorphic scenario, or use <strong>Free Paint</strong> to build your own terrain from scratch.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>Use <strong>Terrain Tools</strong> to shape the land — paint hills to redirect water, flatten surfaces to create floodplains, or set ocean base level at the coast.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>Press <strong>Start Rain</strong> to activate the water simulation and watch channels form, sediment transport, and deposition zones develop.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>Try <strong>Place Dam</strong> to see how it traps sediment upstream and starves the downstream channel — then hit <strong>Flood Event</strong> for extreme discharge.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div>Read the <strong>What's Happening?</strong> panel (top-left of the screen) — the AI guide explains the geology of what you're seeing in real time.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Landscape Presets</h2>
+        <table class="presets">
+          <tr>
+            <th>Preset</th>
+            <th>What It Demonstrates</th>
+          </tr>
+          <tr>
+            <td><strong>Mountain Valley</strong></td>
+            <td>V-shaped valleys, dendritic drainage networks, headwater incision → coastal deposition</td>
+          </tr>
+          <tr>
+            <td><strong>Deltaic Plain</strong></td>
+            <td>Alluvial fan, distributary bifurcation, radial sediment sorting, delta lobe growth</td>
+          </tr>
+          <tr>
+            <td><strong>Canyonlands</strong></td>
+            <td>Bedrock incision, stratified resistance, benched canyon walls (Grand Canyon-style)</td>
+          </tr>
+          <tr>
+            <td><strong>Floodplain</strong></td>
+            <td>Meander migration, cut-banks, point bars, natural levees, oxbow formation</td>
+          </tr>
+          <tr>
+            <td><strong>River Capture</strong></td>
+            <td>Headward erosion, drainage divide breaching, stream piracy, wind gaps</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Color Key</h2>
+        <div class="color-key">
+          <div class="key-item"><div class="swatch" style="background:#e8f5d0;"></div><span><strong>Lowlands</strong> — flat, low-gradient terrain near base level</span></div>
+          <div class="key-item"><div class="swatch" style="background:#96aa5f;"></div><span><strong>Highlands</strong> — elevated terrain with steeper slopes and higher stream power</span></div>
+          <div class="key-item"><div class="swatch" style="background:#dcdcd2;"></div><span><strong>Peaks</strong> — highest elevations; source of water and erosion</span></div>
+          <div class="key-item"><div class="swatch" style="background:#9b948a;"></div><span><strong>Channel Bed</strong> — exposed substrate (rocky upland → silty lowland)</span></div>
+          <div class="key-item"><div class="swatch" style="background:#87b4dc;"></div><span><strong>Clear Water</strong> — low sediment load, early-stage or fast flow</span></div>
+          <div class="key-item"><div class="swatch" style="background:#8c7840;"></div><span><strong>Turbid Water</strong> — sediment-laden flow; active erosion or flooding</span></div>
+          <div class="key-item"><div class="swatch" style="background:#c8aa64;"></div><span><strong>Deposition Zone</strong> — sediment bars, point bars, and delta lobes</span></div>
+          <div class="key-item"><div class="swatch" style="background:#b4a08c;"></div><span><strong>Dam</strong> — blocks flow; traps bedload upstream</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Works Cited ── -->
+  <div class="works-cited">
+    <h2>Works Cited</h2>
+    <div class="cite-grid">
+      <div class="cite">
+        Czuba, J. A., et al. 2011. <em>Sediment Load from Major Rivers into Puget Sound and its Adjacent Waters.</em> U.S. Geological Survey Fact Sheet 2011-3083.
+      </div>
+      <div class="cite">
+        Hooke, J. 2023. "Morphodynamics of Active Meandering Rivers Reviewed in a Hierarchy of Spatial and Temporal Scales." <em>Geomorphology</em> 439: 108825.
+      </div>
+      <div class="cite">
+        Heitmuller, F. T., L. E. Greene, and J. D. Gordon. 2010. <em>Historical Channel Adjustment in the Lower Sabine and Lower Brazos River Basins.</em> USGS Fact Sheet 2010-3005.
+      </div>
+      <div class="cite">
+        Seybold, H., J. S. Andrade, and H. J. Herrmann. 2007. "Modeling River Delta Formation." <em>PNAS</em> 104 (43): 16804–9.
+      </div>
+      <div class="cite" style="grid-column: 1 / -1;">
+        Williams, R. D., R. Measures, D. M. Hicks, and J. Brasington. 2016. "Assessment of a Numerical Model to Reproduce Event-Scale Erosion and Deposition Distributions in a Braided River." <em>Water Resources Research</em> 52 (8): 6621–42.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Build-a-River is built with Three.js (3D rendering), a finite-difference shallow-water physics engine, and GPT-4o mini for real-time geomorphology explanations.
+  </div>
+
+</body>
+</html>

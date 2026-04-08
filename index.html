@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Build-a-River | Interactive River Formation Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="three.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Build-a-River</h1>
+        <span class="subtitle">Interactive Educational Simulator for River Formation</span>
+      </div>
+      <span class="course-info">GEO 120 Earth Systems • Calvin University</span>
+    </div>
+  </header>
+
+  <div id="canvas-wrap">
+    <!-- AI Teaching Panel — overlaid top-left of the canvas -->
+    <div id="teaching-panel">
+      <div class="teaching-header">
+        <span class="teaching-title">What's Happening?</span>
+        <div class="teaching-actions">
+          <button id="teaching-refresh" class="tp-btn" title="Refresh explanation">↻</button>
+          <button id="teaching-collapse" class="tp-btn" title="Collapse panel">−</button>
+        </div>
+      </div>
+      <div id="teaching-body">
+        <p id="teaching-text">Load a landscape preset to begin. The AI will explain what's happening geologically as you explore.</p>
+        <div id="teaching-loading" style="display:none;">
+          <div class="tp-loading-bar"><div class="tp-loading-fill"></div></div>
+          <span class="tp-loading-label">Analyzing simulation…</span>
+        </div>
+      </div>
+      <div class="teaching-footer">
+        <span id="ai-status" class="ai-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <aside id="panel">
+    
+
+    <!-- Visual Guide / Legend -->
+    <div class="legend-section">
+      <h3 class="legend-title">Visual Guide</h3>
+      <div class="legend-item">
+        <div class="legend-color green-land"></div>
+        <div class="legend-text">
+          <strong>Lowlands</strong>
+          <span>Flat, low-gradient terrain near base level</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color brown-land"></div>
+        <div class="legend-text">
+          <strong>Highlands</strong>
+          <span>Elevated terrain — steeper slopes, higher stream power</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color tan-peak"></div>
+        <div class="legend-text">
+          <strong>Peaks</strong>
+          <span>Highest elevations — water originates here</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color channel-bed"></div>
+        <div class="legend-text">
+          <strong>River Channel Bed</strong>
+          <span>Exposed substrate — rocky in mountains, silty in lowlands</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color blue-water"></div>
+        <div class="legend-text">
+          <strong>Clear Water</strong>
+          <span>Low sediment load — fast-moving or early-stage flow</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color turbid-water"></div>
+        <div class="legend-text">
+          <strong>Turbid Water</strong>
+          <span>High sediment load — active erosion or flood conditions</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color deposition"></div>
+        <div class="legend-text">
+          <strong>Deposition Zone</strong>
+          <span>Sediment bars, point bars &amp; deltas where flow slows</span>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color dark-dam"></div>
+        <div class="legend-text">
+          <strong>Dam</strong>
+          <span>Blocks flow — traps sediment upstream</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Landscape Presets -->
+    <div class="tool-group">
+      <h2> Landscape Presets</h2>
+      <div class="preset-container">
+        <button class="preset-btn" data-preset="mountain" title="Mountain valley with peaks and deep erosional valleys">
+          <span class="preset-name">Mountain Valley</span>
+        </button>
+        <button class="preset-btn" data-preset="delta" title="Flat plain with river source showing delta formation">
+          <span class="preset-name">Deltaic Plain</span>
+        </button>
+        <button class="preset-btn" data-preset="canyon" title="Incised canyons showing river carving through rock">
+          <span class="preset-name">Canyonlands</span>
+        </button>
+        <button class="preset-btn" data-preset="floodplain" title="Wide valley with meandering river channel">
+          <span class="preset-name">Floodplain</span>
+        </button>
+        <button class="preset-btn" data-preset="meander" title="River curves and S-shaped bends showing meander formation">
+          <span class="preset-name">Meandering</span>
+        </button>
+        <button class="preset-btn" data-preset="free" title="Blank canvas - paint your own terrain">
+          <span class="preset-name">Free Paint</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Terrain Tools -->
+    <div class="tool-group">
+      <h2>Terrain Tools</h2>
+      <div class="tool-container">
+        <button class="tool-btn active" data-tool="hill" title="Drag to raise terrain">
+          <span class="tool-icon">▲</span>
+          <span class="tool-label">Paint Hill</span>
+        </button>
+        <button class="tool-btn" data-tool="flatten" title="Drag to flatten terrain">
+          <span class="tool-icon">▬</span>
+          <span class="tool-label">Flatten</span>
+        </button>
+        <button class="tool-btn" data-tool="ocean" title="Click to create ocean/sea">
+          <span class="tool-icon">〜</span>
+          <span class="tool-label">Set Ocean</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Structures -->
+    <div class="tool-group">
+      <h2>Structures</h2>
+      <div class="tool-container">
+        <button class="tool-btn" data-tool="dam" title="Click to place a dam">
+          <span class="tool-icon">▐</span>
+          <span class="tool-label">Place Dam</span>
+        </button>
+        <button class="tool-btn" data-tool="remove" title="Click to remove terrain">
+          <span class="tool-icon">✕</span>
+          <span class="tool-label">Remove</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Simulation Controls -->
+    <div class="tool-group">
+      <h2>Simulation</h2>
+      <div class="button-group">
+        <button id="btn-rain" class="action-btn green">Start Rain</button>
+        <button id="btn-flood" class="action-btn blue">Flood Event</button>
+        <button id="btn-reset" class="action-btn red">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Speed Control -->
+    <div class="tool-group">
+      <h2>Speed</h2>
+      <div class="speed-row">
+        <input type="range" id="speed-slider" min="1" max="10" value="1" aria-label="Simulation speed"/>
+        <span id="speed-label">1x</span>
+      </div>
+    </div>
+
+    <!-- Water Persistence Control -->
+    <div class="tool-group">
+      <h2>Water Persistence</h2>
+      <div class="speed-row">
+        <input type="range" id="persistence-slider" min="0.990" max="1.0" step="0.0001" value="1.0" aria-label="Water evaporation rate"/>
+        <span id="persistence-label">0.00% loss/tick</span>
+      </div>
+    </div>
+
+    <!-- Hidden legacy element — still updated by some JS paths, not displayed -->
+    <p id="info-text" style="display:none;"></p>
+  </aside>
+
+  <footer>
+    <span class="footer-title">Academic References</span>
+    <span class="footer-refs">Heitmuller et al. 2010 • Williams et al. 2016 • Hooke 2023 • Seybold et al. 2007 • Czuba et al. 2011</span>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script src="game.js" defer></script>
+</body>
+</html>

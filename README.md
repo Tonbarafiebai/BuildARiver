@@ -54,11 +54,11 @@ Then visit `http://localhost:8000`
 
 ## Usage
 
-(Add usage instructions here based on your UI)
+
 
 ## License
 
-(Add your chosen license here)
+
 
 ## Contributing
 
